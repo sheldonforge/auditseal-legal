@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — AuditSeal</title>
+  <meta name="description" content="Answers about fingerprints, invalidation, certificates, quotas, and data.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">AuditSeal</a>
+      
+<nav class="site-nav" aria-label="Documents">
+  <a href="privacy-policy.html">Privacy</a>
+  <a href="terms-of-service.html">Terms</a>
+  <a href="user-guide.html">Guide</a>
+  <a href="faq.html">FAQ</a>
+  <a href="support.html">Support</a>
+</nav>
+
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="back"><a href="index.html">&larr; All documents</a></p>
+    <article class="doc">
+<h1>AuditSeal — Frequently Asked Questions</h1>
+<h2>What does AuditSeal do?</h2>
+<p>AuditSeal records a single-step sign-off for an item or subitem and locks the
+fingerprint of the files attached at request time. It keeps a tamper-evident
+audit chain and can export an audit certificate for approved sign-offs.</p>
+<h2>Does it monitor my files in real time?</h2>
+<p>No. The App checks the files when the item view is opened or refreshed. It does
+not run in the background and does not send real-time alerts. If a file is
+replaced, the sign-off is marked invalidated the next time the view is opened
+or refreshed.</p>
+<h2>What exactly is locked?</h2>
+<p>At request time the App freezes the uploaded file’s asset id, file name, file
+size, SHA-256 digest, and fingerprint time. The file contents are not stored.</p>
+<h2>I replaced a file with an identical copy. Why did the sign-off invalidate?</h2>
+<p>The App locks the specific uploaded file that was approved, not only its bytes.
+A new upload has a new file identity even when the bytes are identical, so the
+sign-off is invalidated. This is deliberate: the evidence refers to the exact
+upload that was approved. Create a new sign-off for the new upload.</p>
+<h2>Can I use it on subitems?</h2>
+<p>Yes. You can request and approve sign-offs on subitems, and the subitem’s own
+attachments are locked.</p>
+<h2>Does AuditSeal write to my boards?</h2>
+<p>No. The App requests read-only access to boards and files. It does not add or
+change columns, statuses, or any other board data.</p>
+<h2>Who can approve?</h2>
+<p>Exactly one designated approver per sign-off. Self-approval is not allowed. The
+approver must be selected from the item’s People column. Multi-level approval is
+not available.</p>
+<h2>What is in the audit certificate?</h2>
+<p>The certificate includes the sign-off details, the locked file fingerprints, the
+result of the export-time file re-check, and audit-chain proof. It states that
+the files were re-read and re-hashed at export time.</p>
+<h2>Is the certificate a legally qualified electronic signature?</h2>
+<p>No. The certificate is exportable audit evidence. It is not a legally qualified
+electronic signature, a qualified trust service, or a compliance certification.
+It should not be your only control for legal or regulatory obligations.</p>
+<h2>Can the certificate be exported for a pending or rejected sign-off?</h2>
+<p>No. Only approved sign-offs can produce a certificate. Pending, rejected, and
+invalidated sign-offs cannot.</p>
+<h2>Why did certificate export fail?</h2>
+<p>If the file changed, the sign-off is invalidated and no valid certificate is
+produced. If the files cannot be read at that moment, retry later — a read
+failure alone does not invalidate the sign-off. Exports are also limited to 10
+per account per UTC hour.</p>
+<h2>What is the file size limit?</h2>
+<p>25 MB per file. Larger files cannot be used for a sign-off.</p>
+<h2>How is the monthly quota counted?</h2>
+<p>One unit per sign-off <strong>request</strong>. Approving, rejecting, verifying, and
+exporting a certificate do not consume sign-off units. Quotas are per monday
+account and reset at the start of each UTC calendar month. The free plan
+includes 10 requests per month.</p>
+<h2>What permissions does the App need?</h2>
+<p>Read-only access to boards and files (<code>boards:read</code>, <code>assets:read</code>). It does not
+request write access and does not use personal API tokens.</p>
+<h2>Where is my data stored and for how long?</h2>
+<p>Data is stored in monday code’s managed document database in the region where
+the App runs (currently the US region). It is kept while the App is installed.
+After uninstall, deactivation, deauthorisation, or termination, the account’s
+end-user data is deleted within 10 days, as described in the Privacy Policy.</p>
+<h2>Can an audit record be edited or deleted?</h2>
+<p>There is no user-facing edit or delete for individual audit records. The audit
+chain is tamper-evident: changes to a stored record are detectable. This is not
+the same as undeletable — uninstalling the App deletes the account’s data,
+including the chain, within 10 days.</p>
+<h2>Why does it show a user id instead of a name?</h2>
+<p>The App reads display names from the item’s People column. If no name is
+available, it shows the user id. The sign-off still works normally.</p>
+<h2>Does AuditSeal work with multiple approvers or approval chains?</h2>
+<p>No. The current version supports one approver and one decision step per
+sign-off. Multi-level approval is not available.</p>
+<h2>How do I get support?</h2>
+<p>Email <strong>sheldonforge@gmail.com</strong>. See the Support page for what to include.</p>
+
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>AuditSeal</strong> is provided by Xiaodong Zhang, Beijing, China.</p>
+    <p>Contact: <a href="mailto:sheldonforge@gmail.com">sheldonforge@gmail.com</a></p>
+    <p>Effective date: 2026-11-30</p>
+  </div>
+</footer>
+
+</body>
+</html>

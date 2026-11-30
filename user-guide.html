@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide — AuditSeal</title>
+  <meta name="description" content="How to request, approve, verify, and export a sign-off.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">AuditSeal</a>
+      
+<nav class="site-nav" aria-label="Documents">
+  <a href="privacy-policy.html">Privacy</a>
+  <a href="terms-of-service.html">Terms</a>
+  <a href="user-guide.html">Guide</a>
+  <a href="faq.html">FAQ</a>
+  <a href="support.html">Support</a>
+</nav>
+
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="back"><a href="index.html">&larr; All documents</a></p>
+    <article class="doc">
+<h1>AuditSeal — User Guide</h1>
+<p>AuditSeal records single-step sign-offs and locks the fingerprint of the files
+attached to an item or subitem. When the item view is opened or refreshed, the
+App compares the current files with the frozen fingerprint. Approved sign-offs
+can be exported as an audit certificate.</p>
+<h2>1. Before you start</h2>
+<ul>
+<li>You need a monday.com account and permission to install marketplace apps.</li>
+<li>The App requests <strong>read-only</strong> access to boards and files
+(<code>boards:read</code>, <code>assets:read</code>). It does <strong>not</strong> write to your boards or
+columns.</li>
+<li>Attachments must be uploaded to the item or subitem before you request a
+sign-off. A file larger than <strong>25 MB</strong> cannot be used for a sign-off.</li>
+</ul>
+<h2>2. Install the App</h2>
+<ol>
+<li>Install AuditSeal from the monday.com marketplace.</li>
+<li>Open an item and go to the <strong>Item Views Center</strong>.</li>
+<li>Under <strong>Installed Apps</strong>, find AuditSeal and choose <strong>Add to item</strong>.</li>
+<li>If prompted, authorise the read-only access described above.</li>
+</ol>
+<p>The App does not add a status column or change your board structure.</p>
+<blockquote>
+<p>The exact menu labels may change. This path reflects the monday UI at the time
+of writing and will be updated after the app is listed.</p>
+</blockquote>
+<h2>3. Request a sign-off</h2>
+<ol>
+<li>Open the item (or subitem) in the AuditSeal view.</li>
+<li>Select an approver from the item’s <strong>People</strong> column. Self-approval is not
+allowed.</li>
+<li>Optionally add a comment.</li>
+<li>Choose <strong>Request sign-off</strong>.</li>
+</ol>
+<p>At request time the App reads the attached files using the account’s
+authorised access, calculates each file’s SHA-256 fingerprint, and freezes:</p>
+<ul>
+<li>the file’s asset id,</li>
+<li>the file name,</li>
+<li>the file size,</li>
+<li>the SHA-256 digest, and</li>
+<li>the time the fingerprint was calculated.</li>
+</ul>
+<p>The file contents are not stored. If the item has no uploaded files, the
+request is rejected.</p>
+<h2>4. Approve or reject</h2>
+<p>Only the designated approver can decide a pending sign-off.</p>
+<ol>
+<li>Open the item view.</li>
+<li>Choose <strong>Approve</strong> or <strong>Reject</strong>.</li>
+<li>Optionally add a decision note.</li>
+<li>Submit the decision.</li>
+</ol>
+<p>The decision, note, approver, and time are recorded in the audit chain. A
+sign-off has exactly one approver and one decision step.</p>
+<h2>5. What happens if a file changes</h2>
+<p>When the item view is opened or refreshed, the App compares the current files
+with the frozen fingerprint. If the set of files, a file’s asset identity, or a
+file’s size has changed, the sign-off is marked <strong>invalidated</strong> and the reason
+is preserved.</p>
+<p>Examples of reasons:</p>
+<ul>
+<li>“The attached file was replaced”</li>
+<li>“An attached file changed size”</li>
+<li>“The set of attached files changed”</li>
+<li>“All attachments were removed”</li>
+</ul>
+<p><strong>Replacing a file with a byte-identical copy still invalidates the sign-off</strong>
+if the uploaded file identity changes. The App locks the specific uploaded file
+that was approved, not merely a hash of its bytes. To sign the new upload, create
+a new sign-off request.</p>
+<p>The App checks when the view is opened or refreshed. It does <strong>not</strong> monitor
+files continuously, and it does not send real-time alerts.</p>
+<h2>6. Export an audit certificate</h2>
+<p>Only an <strong>approved</strong> sign-off can be exported.</p>
+<ol>
+<li>Open the approved sign-off in the item view.</li>
+<li>Choose <strong>Download certificate</strong>.</li>
+</ol>
+<p>Before producing the certificate, the App:</p>
+<ul>
+<li>re-reads the current file metadata;</li>
+<li>downloads the files again and recalculates their SHA-256 digests;</li>
+<li>compares each digest with the frozen value; and</li>
+<li>verifies the audit chain.</li>
+</ul>
+<p>If everything matches, the App generates a PDF certificate and records the
+export in the audit chain. If a file no longer matches, the sign-off is
+invalidated and no “valid” certificate is produced. If the files cannot be read
+at that moment, the export fails and can be retried; a read failure alone does
+not invalidate the sign-off.</p>
+<p>Certificate exports are limited to 10 per account per UTC hour. This limit is
+separate from the sign-off quota and does not consume sign-off units.</p>
+<p>The certificate contains the sign-off details, locked file fingerprints, the
+export-time re-check, and audit-chain verification details. It is audit evidence,
+not a legally qualified electronic signature.</p>
+<h2>7. Subitems</h2>
+<p>You can request and record sign-offs on subitems. The item view shows the
+subitem context separately from its parent item. File fingerprints are locked
+for the subitem’s own attachments.</p>
+<h2>8. Quotas and plans</h2>
+<ul>
+<li>The free plan includes 10 sign-offs per month.</li>
+<li>Paid plans increase the monthly sign-off quota. Current plans and prices are
+shown in the monday.com listing.</li>
+<li>Only a <strong>request</strong> consumes one unit. Approving, rejecting, verifying, and
+exporting a certificate do not consume sign-off units.</li>
+<li>Quotas are counted per monday account and reset at the start of each UTC
+calendar month.</li>
+<li>When the quota is reached, new requests are rejected with an upgrade prompt.</li>
+</ul>
+<h2>9. Limits and non-goals</h2>
+<ul>
+<li>Single-step approval with one designated approver.</li>
+<li>No multi-level approval chains, reminders, or external approvers.</li>
+<li>No status-column write-back and no changes to board columns.</li>
+<li>No background monitoring and no real-time notifications.</li>
+<li>No electronic-signature service and no legal/compliance certification.</li>
+<li>Maximum file size for a sign-off: 25 MB per file.</li>
+</ul>
+<h2>10. Troubleshooting</h2>
+<p><strong>The approver’s name does not appear</strong>
+The App reads display names from the item’s People column. If no name is
+available, it shows the user id instead. The sign-off still works.</p>
+<p><strong>“File too large” (413)</strong>
+The file exceeds the 25 MB product limit. Use a smaller file or attach it
+outside the sign-off flow.</p>
+<p><strong>“Monthly quota reached” (402)</strong>
+The account has used its monthly sign-off quota. Wait for the UTC month reset or
+upgrade the plan in the monday.com listing.</p>
+<p><strong>Certificate export fails</strong></p>
+<ul>
+<li>If a file changed, the sign-off is invalidated and cannot produce a valid
+certificate. Create a new sign-off for the current file.</li>
+<li>If the service cannot read the file at that moment, retry later.</li>
+<li>If you exported many certificates recently, wait for the hourly limit to
+reset.</li>
+</ul>
+<p><strong>The App cannot see the item’s files</strong>
+Confirm that the files are attached to the item or subitem and that the App has
+the required read-only access. If the problem persists, contact support.</p>
+<h2>11. Support</h2>
+<p>Contact <strong>sheldonforge@gmail.com</strong>. See the Support page for what to include and
+what not to send.</p>
+
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>AuditSeal</strong> is provided by Xiaodong Zhang, Beijing, China.</p>
+    <p>Contact: <a href="mailto:sheldonforge@gmail.com">sheldonforge@gmail.com</a></p>
+    <p>Effective date: 2026-11-30</p>
+  </div>
+</footer>
+
+</body>
+</html>

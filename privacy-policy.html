@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — AuditSeal</title>
+  <meta name="description" content="What AuditSeal stores, why, where, and how it is deleted.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">AuditSeal</a>
+      
+<nav class="site-nav" aria-label="Documents">
+  <a href="privacy-policy.html">Privacy</a>
+  <a href="terms-of-service.html">Terms</a>
+  <a href="user-guide.html">Guide</a>
+  <a href="faq.html">FAQ</a>
+  <a href="support.html">Support</a>
+</nav>
+
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="back"><a href="index.html">&larr; All documents</a></p>
+    <article class="doc">
+<h1>Privacy Policy — AuditSeal</h1>
+<p><strong>Effective date:</strong> 2026-11-30</p>
+<p><strong>App name:</strong> AuditSeal</p>
+<h2>1. Who we are</h2>
+<p>AuditSeal (“the App”) is provided by:</p>
+<p><strong>Xiaodong Zhang</strong> (optional trade name: “operating as SheldonForge”)</p>
+<p>Beijing, China</p>
+<p>Contact: <strong>sheldonforge@gmail.com</strong></p>
+<p>This policy explains what the App stores, why, where, for how long, and how it
+is deleted. It applies to the App only, not to monday.com’s own services.</p>
+<h2>2. Scope</h2>
+<p>The App is a monday.com marketplace app for single-step sign-offs. When a user
+requests a sign-off, the App records the request and freezes the fingerprint of
+the files attached to the item or subitem. When the item view is opened or
+refreshed, the App compares the current files with the frozen fingerprint. The
+App also maintains a tamper-evident audit chain and can export an audit
+certificate.</p>
+<p>The App processes data only for the monday account that installed it, and only
+for users authorised in that account. It does not create advertising profiles,
+run advertising, or track users across websites.</p>
+<h2>3. Data we store</h2>
+<p>The App stores the following data in monday code’s managed document database.
+Data is region-local to the monday code region where the App runs.</p>
+<p><strong>Sign-off records</strong></p>
+<ul>
+<li>monday account id, board id, item id, and subitem/parent item ids</li>
+<li>requester and approver user ids</li>
+<li>display names read from the item’s People column, when available</li>
+<li>sign-off status, timestamps, and optional comments</li>
+<li>reason and time of invalidation, if the sign-off is invalidated</li>
+</ul>
+<p><strong>Locked file metadata</strong></p>
+<ul>
+<li>asset id, file name, file size in bytes, SHA-256 digest, and hashing time</li>
+</ul>
+<p><strong>Audit chain</strong></p>
+<ul>
+<li>append-only events containing a sequence number, event type, actor user id,
+event details, the previous event hash, the event hash, and a timestamp</li>
+<li>per-account chain head (latest sequence number and hash)</li>
+<li>quarantined invalid or orphaned uncommitted events, retained only for
+integrity investigation until deletion</li>
+</ul>
+<p><strong>Billing and usage</strong></p>
+<ul>
+<li>subscription plan, status, plan id, trial/renewal dates, update source and
+time</li>
+<li>monthly sign-off counter per account</li>
+<li>per-account certificate-export counter for the current UTC hour</li>
+</ul>
+<p><strong>Operations and security</strong></p>
+<ul>
+<li>encrypted monday OAuth access and refresh tokens, plus refresh metadata</li>
+<li>results of uninstall/deletion jobs (status, counts, timestamps)</li>
+</ul>
+<p><strong>File contents are not stored.</strong> To compute a fingerprint, the App downloads a
+file transiently using the account’s OAuth token, calculates its SHA-256
+digest, then discards the bytes. Signed file URLs are never returned to the
+browser and are never written to the audit chain.</p>
+<p>The App does not write monday KV storage, SecureStorage, or ObjectStorage. It
+does not use third-party analytics or advertising SDKs.</p>
+<h2>4. Why we use the data</h2>
+<ul>
+<li>create and display sign-off records for an item or subitem;</li>
+<li>freeze and later compare the file fingerprint that was approved;</li>
+<li>maintain a tamper-evident audit chain of sign-off events;</li>
+<li>enforce the account’s plan and monthly sign-off quota;</li>
+<li>process install and uninstall lifecycle events, and delete data after
+uninstall;</li>
+<li>operate and secure the service, including authentication, rate limiting, and
+troubleshooting with request ids that contain no personal data.</li>
+</ul>
+<h2>5. Legal basis and roles</h2>
+<p>Where data protection law applies, the monday account that installs the App is
+the <strong>controller</strong> of its end-user data. We act as a <strong>processor</strong> and process
+the data on the customer’s instructions to provide the App.</p>
+<p>We process personal data to perform the service requested by the customer, to
+operate and secure the App, and for our legitimate interests in providing,
+maintaining, and improving the App. Where local law requires consent, the
+customer is responsible for obtaining it from its users, and we rely on that
+consent only as instructed by the customer. The customer is responsible for
+providing its own privacy notice to its users.</p>
+<h2>6. Sharing</h2>
+<p><strong>We do not sell, rent, or share end-user data with third parties.</strong></p>
+<p>The App runs on <strong>monday code</strong> and stores data in monday’s managed document
+database. monday acts as the platform provider/processor for that
+infrastructure. The App calls monday APIs (GraphQL, OAuth, lifecycle webhooks)
+to read item and file metadata and to manage the connection. No other external
+service receives end-user data.</p>
+<p>If we add a subprocessor in the future, we will update this policy before using
+it.</p>
+<h2>7. Location</h2>
+<p>The App currently runs in monday code’s <strong>US region</strong>, and its document database
+is region-local and is not replicated across regions by the App. If the hosting
+region changes, this policy will be updated.</p>
+<h2>8. Security</h2>
+<ul>
+<li>Transport: TLS 1.2 or higher for App, monday API, and OAuth traffic.</li>
+<li>Tokens: monday OAuth access and refresh tokens are encrypted at the
+application layer before storage, using a server-held key.</li>
+<li>Access: least-privilege OAuth scopes (<code>boards:read</code>, <code>assets:read</code>). The
+server does not use personal API tokens.</li>
+<li>Tenant isolation: every record is keyed and queried by the verified account
+id. The account id is never accepted from the browser.</li>
+<li>Integrity: the audit log is hash-chained, so tampering with a stored record is
+detectable. <strong>Tamper-evident is not the same as undeletable</strong> — see §9.</li>
+<li>Logs: structured request logs contain ids, status codes, and timestamps. They
+do not contain OAuth tokens, session tokens, or signed file URLs.</li>
+</ul>
+<p>No method of storage or transmission is completely secure. We cannot guarantee
+absolute security.</p>
+<h2>9. Retention and deletion</h2>
+<p>Data is retained while the App is installed and needed to provide the service.</p>
+<p>When the App is uninstalled, deactivated, deauthorised, or terminated, we delete
+<strong>all end-user data and metadata for that monday account within 10 days</strong>. This
+includes sign-off records, the entire audit chain, entitlement and usage data,
+cleanup logs, export counters, quarantined events, and encrypted OAuth tokens.
+Deletion removes the chain as a whole and leaves no tombstone.</p>
+<p>Deletion is performed by account id, is retryable, and is recorded in a cleanup
+log that is itself deleted with the account. The App does not write monday KV
+storage, so no separate KV cleanup is required.</p>
+<p>We retain data longer only if the customer gives express written consent, as
+permitted by monday’s requirements.</p>
+<p>We do not maintain separate backups of end-user data. Platform-managed backups
+may be retained for a short period according to monday’s platform policy. We
+will not restore deleted account data from those backups.</p>
+<h2>10. Your rights</h2>
+<p>Depending on your jurisdiction, you may have the right to:</p>
+<ul>
+<li>access the personal data we hold about you;</li>
+<li>correct inaccurate personal data;</li>
+<li>delete personal data (also available by uninstalling the App, which triggers
+deletion under §9);</li>
+<li>receive a portable copy of personal data you provided;</li>
+<li>object to or request restriction of processing;</li>
+<li>withdraw consent where processing is based on consent; and</li>
+<li>lodge a complaint with your local data-protection authority.</li>
+</ul>
+<p>California residents may also have the right to know what personal information
+is collected, to delete it, to correct it, to opt out of sale or sharing, and
+not to be discriminated against for exercising those rights. <strong>We do not sell
+or share personal information</strong> as those terms are defined by the CCPA/CPRA.</p>
+<p>To make a request, contact <strong>sheldonforge@gmail.com</strong>. Account admins can also
+uninstall the App to trigger deletion under §9. We will respond within the
+period required by applicable law and will assist the account owner in handling
+requests from its users. We may need to verify your identity or your authority
+to act for the account before fulfilling a request.</p>
+<h2>11. Children</h2>
+<p>The App is a business tool and is not directed to children.</p>
+<h2>12. Changes</h2>
+<p>We may update this policy. Material changes will be reflected in the App
+listing and/or the published policy with a new effective date.</p>
+<h2>13. Contact</h2>
+<p><strong>Xiaodong Zhang</strong> (optional trade name: “operating as SheldonForge”)</p>
+<p>Beijing, China</p>
+<p><strong>sheldonforge@gmail.com</strong></p>
+
+    </article>
+  </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>AuditSeal</strong> is provided by Xiaodong Zhang, Beijing, China.</p>
+    <p>Contact: <a href="mailto:sheldonforge@gmail.com">sheldonforge@gmail.com</a></p>
+    <p>Effective date: 2026-11-30</p>
+  </div>
+</footer>
+
+</body>
+</html>
